@@ -6,6 +6,7 @@ public class RentalAgency {
         if (capacity <= 0) {
             throw new IllegalArgumentException("Capacity must be positive");
         }
+        this.cars = new RentalCar[capacity];
     }
 
     public int getSize() { return size; }
@@ -34,7 +35,7 @@ public class RentalAgency {
     }
 
     public RentalCar findById(int id) {
-        for (int i = 0, i < size; i++) {
+        for (int i = 0; i < size; i++) {
             if (cars[i].getId() == id) return cars[i];
         }
         return null;
@@ -56,7 +57,7 @@ public class RentalAgency {
         }
         RentalCar[] result = new RentalCar[count];
         int k = 0;
-        for (int i = 0, i < size, i++) {
+        for (int i = 0; i < size; i++) {
             if (cars[i].isAvailable()) result[k++] = cars[i];
         }
         return result;
