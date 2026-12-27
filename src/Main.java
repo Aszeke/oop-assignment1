@@ -1,13 +1,15 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    IO.println(String.format("Hello and welcome!"));
+public class Main {
+    public static void main(String[] args) {
+        RentalAgency agency = new RentalAgency(3);
+        System.out.println("Empty agency:");
+        agency.printAll();
 
-    for (int i = 1; i <= 5; i++) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        IO.println("i = " + i);
+        RentalCar camry = new RentalCar("Toyota Camry", 25000,40000);
+        RentalCar rio = new RentalCar("Kia Rio", 15000);
+        RentalCar cobalt = new RentalCar("Chevrolet Cobalt", 12500, 20000);
+        System.out.println("Add Camry: " + agency.add(camry));
+        System.out.println("Add rio: " + agency.add(rio));
+        System.out.println("Add Cobalt: " + agency.add(cobalt));
+        System.out.println("Add to full agency: ");
     }
 }
